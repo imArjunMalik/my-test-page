@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #ffe6eb;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 50px 60px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    .buttons-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #yes {
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    #no {
+      position: relative;
+      width: 90px;
+      height: 45px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      background: #ccc;
+      color: #333;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.1s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💘</h1>
+    <div class="buttons-container">
+      <button id="yes" onclick="yesClicked()">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    let hasMoved = false;
+
+    function moveNoButton() {
+      // Switch to fixed positioning when it starts running away
+      if (!hasMoved) {
+        noBtn.style.position = "fixed";
+        hasMoved = true;
+      }
+
+      const padding = 20;
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = window.innerWidth - btnWidth - padding;
+      const maxY = window.innerHeight - btnHeight - padding;
+
+      // Generate random position, ensuring it stays within bounds
+      const x = Math.max(padding, Math.min(maxX, Math.random() * maxX));
+      const y = Math.max(padding, Math.min(maxY, Math.random() * maxY));
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Run away when cursor hovers over the button
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    
+    // Also run away when mouse moves near it (for better responsiveness)
+    noBtn.addEventListener("mousemove", function(e) {
+      const rect = noBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const distance = Math.sqrt(
+        Math.pow(e.clientX - centerX, 2) + Math.pow(e.clientY - centerY, 2)
+      );
+      
+      // If cursor is very close to center, move away
+      if (distance < 50) {
+        moveNoButton();
+      }
+    });
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          font-size:40px;
+          color:#ff4d6d;
+          background:#ffe6eb;
+          font-family: Arial, sans-serif;
+        ">
+          YAY 💕 I love you!
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
